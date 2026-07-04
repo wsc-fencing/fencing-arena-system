@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 14 10% 6%;
+  --foreground: 38 20% 88%;
+  --card: 20 8% 9%;
+  --card-foreground: 38 20% 88%;
+  --border: 30 8% 18%;
+  --input: 30 10% 20%;
+  --ring: 38 55% 60%;
+  --primary: 38 55% 60%;
+  --primary-foreground: 0 0% 5%;
+  --secondary: 210 10% 65%;
+  --secondary-foreground: 14 10% 6%;
+  --muted: 25 8% 15%;
+  --muted-foreground: 30 10% 55%;
+  --accent: 38 40% 20%;
+  --accent-foreground: 38 55% 60%;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", sans-serif;
+  }
+
+  body ::selection {
+    background-color: hsl(var(--primary) / 0.3);
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+
+  .box-glow {
+    box-shadow: 0 0 40px -10px hsl(var(--primary) / 0.3);
+  }
+
+  .glass-panel {
+    border: 1px solid rgb(255 255 255 / 0.05);
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(12px);
+  }
+
+  .leather-bg {
+    background-image: url(/leather-texture.png);
+    background-position: center;
+    background-size: cover;
+    position: relative;
+  }
+
+  .leather-bg::before {
+    content: "";
+    pointer-events: none;
+    z-index: 0;
+    background: #0a0806cc;
+    position: absolute;
+    inset: 0;
+  }
+
+  .leather-bg > * {
+    z-index: 1;
+    position: relative;
+  }
+
+  .leather-card {
+    background-image: url(/leather-texture.png);
+    background-position: center;
+    background-size: cover;
+    position: relative;
+  }
+
+  .leather-card::before {
+    content: "";
+    pointer-events: none;
+    z-index: 0;
+    background: #0c0a07e0;
+    position: absolute;
+    inset: 0;
+  }
+
+  .leather-card > * {
+    z-index: 1;
+    position: relative;
+  }
+}
